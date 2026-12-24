@@ -30,7 +30,7 @@ while True:
     for menu in menus:
             if menu["id"] == choice:
                     selected = menu["id"]
-                  m  print(menu["name"])
+                    print(menu["name"])
 
     # TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요. (힌트: continue)
@@ -47,19 +47,22 @@ while True:
 
     # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
     #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
-    cart.append({"menu": selected["id"], "price": selected["price"], "count": tnfid})
-        
+    cart.append({"name": menus[selected-1]["name"], "price": menus[selected-1]["price"],"count": tnfid})
+   
     
 
 # TODO 7. cart가 비어 있으면 "주문 내역이 없습니다."를 출력하세요.
 #         비어 있지 않으면 for문으로 영수증을 출력하면서 합계를 계산하세요.
-    if cart == []:
-        print("주문 내역이 없습니다.")
-    else:
-       for menu in cart:
 
-            print(f"{menu["id"]}. {menu["name"]} - {menu["price"]}원")
-       
+if cart == []:
+    print("주문 내역이 없습니다.")
+else:
+    for menu in cart:
+        print("=====영수증=====")  
+        print(f"{menu["name"]} {menu["price"]}원 {menu["count"]}개")
+total = menu["price"]* menu["count"]
+print(f"합계 {total}원")
+
 
 
 # TODO 8. 합계가 10,000원 이상이면 10% 할인한 뒤 결제 금액을 출력하세요.
